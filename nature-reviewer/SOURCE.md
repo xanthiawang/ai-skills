@@ -9,7 +9,7 @@
 
 ## Why this one
 
-It fills the multi-reviewer gap: three mutually blind reviewer reports, a synthesis written after the reports are frozen, and a forensic consistency audit. `Imbad0202/academic-research-skills` `academic-paper-reviewer`, a five-seat panel, was audited on the same day and not installed. Its 16 CRITICAL findings were false positives, because the flagged lines tell the reviewer to treat the manuscript as data. It was left out for three other reasons: it is licensed CC BY-NC 4.0; it depends on files outside its own folder, namely six files under `shared/`, eight validator scripts under `scripts/` and the sibling skills `deep-research` and `academic-pipeline`; and its `SKILL.md` alone is 56 KB.
+It fills the multi-reviewer gap: three mutually blind reviewer reports, a synthesis written after the reports are frozen, and a forensic consistency audit. It stands alone and its prompts are short. The five-seat panel from `Imbad0202/academic-research-skills` is installed separately as `academic-paper-reviewer`, without its Python scripts; see that folder's `SOURCE.md`.
 
 ## Local changes
 
