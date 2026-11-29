@@ -23,10 +23,11 @@ For each axis in the manifest, decide the value using the manifest's `detect:` h
 - `paper_type` — research / methods / hypothesis / algorithmic / review. Default: research.
 - `section` — abstract / intro / related-work / method / experiments / discussion / conclusion / title. May be multiple. Ask the user if it is ambiguous and matters for the draft.
 - `language` — en or zh-to-en. Detect from the user's notes themselves.
-- `journal` — nature / nature-family / nat-comms / nat-mach-intell / generic.
+- `journal` — nature / nature-family / nat-comms / nat-mach-intell / nat-hum-behav / nat-comput-sci / generic.
   Default: generic. Use `nature` only for the flagship journal Nature,
   `nat-comms` for Nature Communications, `nat-mach-intell` for Nature Machine
-  Intelligence (NMI), and `nature-family` for other Nature Portfolio titles or
+  Intelligence (NMI), `nat-hum-behav` for Nature Human Behaviour, `nat-comput-sci`
+  for Nature Computational Science, and `nature-family` for other Nature Portfolio titles or
   an unspecified Nature-family request.
 
 State the detected axis values in one short line to the user before drafting, so they can correct you cheaply. This is a progress update, not an approval gate; continue unless a necessary decision remains unresolved.

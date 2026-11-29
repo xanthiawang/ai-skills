@@ -7,3 +7,4 @@
 - 改动：去掉了上游的 tests/ 目录，其余文件原样未改
 - 依赖：nature-writing 与 nature-reviewer 通过 ../nature-shared/ 读取共享文件，三个目录需并列安装
 - 引入前审查：静态扫描无联网、无凭据读取、无自启动钩子、无隐藏字符与提示注入；唯一脚本 nature-shared/scripts/check_consistency.py 只用 Python 标准库做本地文本检查；未启用上游 README 建议的会话启动自动更新钩子
+- 本地补充（2026-11-29）：manifest.yaml 与 SKILL.md 的期刊轴增加 nat-hum-behav 与 nat-comput-sci 两个取值，写作片段沿用 nature-family，格式规则读取 nature-shared 里新增的两份期刊文件。上游没有这两项。

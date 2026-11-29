@@ -44,6 +44,10 @@ journal_formats:
       path: journal-formats/nat-comms.md
     - condition: formatting, article-type selection, initial-submission readiness, or stage-aware checking for Nature Machine Intelligence
       path: journal-formats/nature-machine-intelligence.md
+    - condition: formatting, article-type selection including Registered Reports, initial-submission readiness, or stage-aware checking for Nature Human Behaviour
+      path: journal-formats/nature-human-behaviour.md
+    - condition: formatting, article-type selection including Analysis, initial-submission readiness, or stage-aware checking for Nature Computational Science
+      path: journal-formats/nature-computational-science.md
 
 quality_tools:
   consistency_script: scripts/check_consistency.py
