@@ -563,14 +563,18 @@ When `ARS_MODEL_TIERING` is set, the dispatching session routes this skill's age
 
 > See `references/changelog.md` for full version history.
 
-## Local notes (Zixin's install, 2026-11-28)
+## Local notes (Zixin's install, 2026-11-28, scripts added 2026-11-29)
 
-Modified locally; see `SOURCE.md`. This is a prompts-only install of the reviewer panel.
+Modified locally; see `SOURCE.md`.
 
-- No Python is installed. Skip every step above that runs `scripts/...`, namely the sprint-contract validator, the phase-conformance and panel-synthesis checkers, the provenance builder, and the acronym, suggested-reference, reviewer-claim and author-letter checks. State in the Editorial Decision Letter that the script gates were not run. Do the decision arithmetic and the Devil's Advocate CRITICAL check by hand and show the working.
+- Run every script with the skill's own Python and the full path, so that `scripts/`, `shared/` and `evals/` resolve inside this folder:
+  `~/.venvs/academic-paper-reviewer/bin/python -E -s ~/.claude/skills/academic-paper-reviewer/scripts/<name>.py ...`
+  Where a step above says `python3 scripts/<name>.py`, use that form. Do not add `-I`: three scripts then fail to import their siblings. If the environment is missing, rebuild it from `scripts/requirements.lock.txt` with Python 3.12.
+- `scripts/check_reviewer_sprint_prompt_sync.py` expects the reviewer folder one level below its root. Pass `--root ~/programs/ai-skills`.
+- `scripts/verify_panel_recommendations.py` sends the title, DOI and arXiv id of each reference a reviewer suggests to api.crossref.org, api.openalex.org, api.semanticscholar.org and export.arxiv.org. arXiv is plain HTTP. It sends no manuscript text and writes no cache. Treat a "not found" as a lead to check by hand.
+- `scripts/dispatch_panel_claim_audit.py` is a local stub with five text helpers. The upstream evaluation runner, which starts other model CLIs and reads a Claude token, is not installed. `scripts/ars_write_scope_guard.py` is not installed and no hook is wired.
 - The cross-model reviewer track is off. `shared/cross_model_verification.md` is not installed. Do not send manuscript text to another model provider unless Zixin asks for it in the conversation.
 - `deep-research`, `academic-paper`, `academic-pipeline` and `sr-screener` are not installed. Phase 2.5 step 3 cannot read its question text. Ask in plain words what the paper's contribution is, and do not propose one.
-- Paths that start with `shared/` resolve inside this skill folder.
 - Run each reviewer seat as a separate subagent. A full review makes about a dozen model calls with long prompts. Use `quick` or `methodology-focus` for a cheaper pass.
 - Checkpoint Rule 1 stands. Show the reviewer cards and wait for Zixin's reply before Phase 1.
 - For three blind reports with a lighter prompt use `nature-reviewer`. For a single read calibrated on Zixin's own decision letters use `paper-review`.
