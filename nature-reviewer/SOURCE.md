@@ -1,26 +1,10 @@
-# Source
+# 来源
 
-- Upstream: https://github.com/Yuan1z0825/nature-skills
-- Commit: efcd39d975ef7db817c9513e91ea83f6556739eb
-- Path: `skills/nature-reviewer/` in full, plus two files from `skills/nature-shared/`: `core/consistency-sweep.md` and `scripts/check_consistency.py`. The repo root `LICENSE` was copied as `LICENSE`. The upstream repo has no NOTICE file.
-- License: Apache-2.0
-- Imported: 2026-11-28
-- Audit: `skill-security-auditor --strict` returned PASS with no findings. A second scan found no zero-width or control characters, no URLs and no agent-directed instruction outside manuscript review. Read in full: `SKILL.md`, `agents/openai.yaml` and `tests/test_reviewer_instruction_contracts.py`, which only reads this skill's own files and asserts on their text. The first 37 lines of `manifest.yaml` were read. For `scripts/check_consistency.py` the imports and every I/O call were checked: it imports argparse, json, re, dataclasses, decimal, pathlib and typing, reads the files named on the command line and prints findings. Its helper functions between lines 30 and 225 were not read line by line. The ten reference files were machine-scanned and not read line by line. Neither script was executed.
-
-## Why this one
-
-It fills the multi-reviewer gap: three mutually blind reviewer reports, a synthesis written after the reports are frozen, and a forensic consistency audit. It stands alone and its prompts are short. The five-seat panel from `Imbad0202/academic-research-skills` is installed separately as `academic-paper-reviewer`, without its Python scripts; see that folder's `SOURCE.md`.
-
-## Local changes
-
-Notice required by Apache-2.0 section 4(b). These files differ from upstream.
-
-1. `SKILL.md`: the link to `../nature-shared/core/consistency-sweep.md` now points to `references/consistency-sweep.md`. A "Local notes" section was added at the end.
-2. `manifest.yaml`: the same path change.
-3. `references/consistency-sweep.md`: copied in from `nature-shared/core/`. The sentence that locates the checker and the example command now point to `~/.claude/skills/nature-reviewer/scripts/check_consistency.py`. The file still mentions `nature-response/references/package-consistency-audit.md`, which is not installed; use `manuscript-revision` for revision packages.
-4. `scripts/check_consistency.py`: copied in from `nature-shared/scripts/`, unchanged.
-
-## Dependencies
-
-- The workflow needs each reviewer to run in a separate context. In Claude Code that means one subagent per reviewer.
-- `scripts/check_consistency.py` needs Python 3.9 or later and no third-party packages.
+- 上游：https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-reviewer
+- 提交：efcd39d975ef7db817c9513e91ea83f6556739eb
+- 引入日期：2026-11-29（Zixin 要求补投稿 Nature 系期刊的写作、投稿材料包与模拟审稿，Claude、Codex、Gemini 都装）
+- 许可：Apache License 2.0，见本目录 LICENSE；上游仓库无 NOTICE 文件
+- 改动：去掉了上游的 tests/ 目录，其余文件原样未改
+- 依赖：nature-writing 与 nature-reviewer 通过 ../nature-shared/ 读取共享文件，三个目录需并列安装
+- 引入前审查：静态扫描无联网、无凭据读取、无自启动钩子、无隐藏字符与提示注入；唯一脚本 nature-shared/scripts/check_consistency.py 只用 Python 标准库做本地文本检查；未启用上游 README 建议的会话启动自动更新钩子
+- 合并记录（2026-12-04）：另一台机器在 2026-11-28 从同一上游提交独立装过一份自包含版本，把 consistency-sweep.md 和 check_consistency.py 复制进本目录。两份合并时统一改用 ../nature-shared/ 的写法，删掉了复制件，两份 check_consistency.py 逐字节相同。SKILL.md 末尾保留一段本地说明，写的是三位审稿人各用一个子代理、以及和 paper-review、journal-submission-packs 的分工。

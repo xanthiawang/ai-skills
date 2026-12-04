@@ -127,6 +127,23 @@ CMAP_DIVERGE = _make_cmap(
     [BLUE["500"], BLUE["200"], "#F0EAE0", RUST["200"], RUST["500"]],
     "ying_diverge")
 
+# Zixin's pastel palette, assigned by meaning and never by chart type (SKILL.md, "Zixin's Rules: Colour by Meaning").
+# Every value was sampled from her template gallery; do not add computed tints.
+PASTEL = {
+    "first": "#E86878",                 # first main hue (pink): one side of the paper's central contrast
+    "first_tints": ["#F0C8CC", "#F094A0", "#E86878"],        # ordered tiers within the first role, light to dark
+    "second": "#9894B8",                # second main hue (lavender): the other side of the contrast
+    "second_tints": ["#B4B4CC", "#C8C8D8", "#DCDCE8", "#E8E8F0"],
+    "third": "#C8A498",                 # third hue (tan): at most one meaning in the whole paper
+    "third_tints": ["#D8C0B4", "#C8A498"],
+    "reference": "#A8A8AC",             # reference condition when two conditions of one role are compared
+    "neutral": "#8A8A94",               # fit lines and other neutral marks
+    "edge": "#55555E",                  # marker edges and error bars
+    "ink": "#3F3F46",                   # text and axes
+    "band": "#F0ECE8",                  # shaded band
+}
+CMAP_PASTEL_DIVERGE = _make_cmap([PASTEL["neutral"], "#FFFFFF", PASTEL["first"]], "pastel_diverge")
+
 CMAPS = {
     "sequential": CMAP_RUST,
     "sequential_blue": CMAP_BLUE,

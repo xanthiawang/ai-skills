@@ -1,6 +1,6 @@
 ---
 name: nature-figure
-description: "Use when creating ANY scientific figure for publication, including assembling a vectorized composite/multi-panel PDF with a/b/c panel index labels. Covers single-panel and multi-panel layouts, subplot_mosaic compositing, raster image stitching and true-vector PDF compositing (PyMuPDF), and a mandatory AI visual review loop that checks for overlaps, ink-to-canvas ratio, text legibility, and layout tightness — auto-fixing issues up to 3 iterations."
+description: "Use when creating ANY scientific figure for publication, including assembling a vectorized composite/multi-panel PDF with a/b/c panel index labels. Covers single-panel and multi-panel layouts, subplot_mosaic compositing, raster image stitching and true-vector PDF compositing (PyMuPDF), and a mandatory AI visual review loop that checks for overlaps, ink-to-canvas ratio, text legibility, and layout tightness — auto-fixing issues up to 3 iterations. Also holds Zixin's colour-by-meaning rules (one colour per meaning across a paper, pastel palette, how to separate same-colour series, split-panel subtitles, figure install checklist)."
 ---
 
 # Nature-Style Scientific Figures
@@ -241,6 +241,79 @@ ax.imshow(data, cmap=CMAP_DIVERGE, vmin=-3, vmax=3)
 | `CMAP_RUST` | Rust 600→400→200→cream | Sequential density, expression |
 | `CMAP_BLUE` | Blue 600→400→200→ice | Sequential alternative |
 | `CMAP_DIVERGE` | Blue 500→200→linen→Rust 200→500 | Diverging (fold change, z-score) |
+
+## Zixin's Rules: Colour by Meaning (2026-12-04)
+
+Zixin settled these rules on a six-figure journal manuscript after several rejected colour rounds. They apply to every figure set made for her and take precedence over the Ying Lab assignment table above. The palette can change from paper to paper; the assignment rules do not.
+
+### Choosing colours
+
+1. **Never pick or design colours yourself.** Use the palette she names and only values that are visibly in it. When the source is a web page or a screenshot, sample the rendered pixels and show her the swatches. Do not use stylesheet variables that no rule uses, tints you computed, or opacity variants.
+2. **Show a preview before a palette change goes into a manuscript.** Draw it under a separate output suffix so the installed figures stay untouched, and list the panels that changed.
+3. **One scheme for the whole paper, schematic included.** A schematic in one palette next to data panels in another is the first thing she rejects.
+
+### Assign by meaning, never by chart type
+
+A colour stands for one thing in every figure of the paper. "Bars are lavender, forest plots are pink" is assignment by chart type and breaks this: the same population then changes colour from panel to panel, and one colour ends up with ten meanings.
+
+1. **Find the paper's central contrast and give it the two main hues.** In a paper that compares two kinds of subject, one hue is the first kind and the other hue is the second kind, in every panel. Nothing else takes either hue.
+2. **Everything else is neutral gray.** Fit lines, connecting stems, error bars, marker edges, and the reference condition when two conditions of the same role are compared.
+3. **A third hue is allowed only with one meaning for the whole paper.** For example a second vendor family where individual models must be told apart.
+4. **Near hues never appear together.** Pink and coral in one figure set read as one colour.
+5. **A diverging colour scale runs from gray through white to the role's hue.** It must not end in the other role's hue, or a decrease reads as the other population.
+
+### When two series of one role collide
+
+Reach for these in order. A new hue is the last resort.
+
+1. **Position.** One column per quantity, rows grouped by type under a bold group heading, or side-by-side panels on a shared axis.
+2. **Direct labels.** Name each line on the plot in its own colour and drop the key.
+3. **Neutral gray for the reference condition.** In an arm-against-reference contrast, the reference is gray and the arm keeps the role's hue.
+4. **Filled against open** for a second quantity of the same population, or for intervals that exclude zero against intervals that include it. State which in the legend.
+5. **Marker shape** for populations within one role.
+6. **Tints of the role's hue** for ordered tiers, such as model sizes. Use only tints that exist in the palette.
+
+### The pastel palette (sampled from her template gallery)
+
+```
+Role                         Hex        Notes
+───────────────────────────────────────────────────────────────────────────
+First main hue               #E86878    pink; tints #F094A0, #F0C8CC
+Second main hue              #9894B8    lavender; tints #B4B4CC, #C8C8D8, #DCDCE8, #E8E8F0
+Third hue, one meaning only  #C8A498    tan; tint #D8C0B4
+Reference condition          #A8A8AC    neutral gray
+Fit lines, darker neutral    #8A8A94
+Marker edges, error bars     #55555E
+Text and axes                #3F3F46
+Shaded band                  #F0ECE8    beige
+Diverging scale              #8A8A94 → #FFFFFF → #E86878
+Not used with pink           #F0847C    coral, in the gallery but too close to pink
+```
+
+```python
+from nature_figure_utils import PASTEL, CMAP_PASTEL_DIVERGE
+
+ax.scatter(x, y, color=PASTEL["first"], edgecolors=PASTEL["edge"], linewidths=0.6)      # first role
+ax.scatter(x, y, color=PASTEL["second"], edgecolors=PASTEL["edge"], marker="s")          # second role
+ax.plot(x, ref, color=PASTEL["reference"])                                               # reference condition
+ax.imshow(delta, cmap=CMAP_PASTEL_DIVERGE, vmin=-40, vmax=40)                            # change relative to baseline
+```
+
+### Layout rules that go with it
+
+1. **Overview first.** With five or more panels, the first panel is a schematic of the study, and it says which later figure answers which question.
+2. **Panel order is the order of the argument.** Panels follow the caption and the text that cites them.
+3. **Subtitles for split panels.** A panel with a left and a right half carries a one-line subtitle above each half, so the reader does not need "(left)" and "(right)" from the caption.
+4. **Same quantity, same axis.** Side-by-side halves that plot one quantity share limits and ticks, and the label appears once.
+5. **No text touches other text, a marker, or an axis.** Check value labels next to row labels, labels of neighbouring bars, labels at the axis edge, and rotated tick labels of narrow panels. Move the label or widen the limit; do not shrink the font below the journal floor.
+6. **Show the pattern that disagrees.** When one task domain supports the headline and another does not, draw both side by side on one axis. Do not replace the panel with a pooled version that hides the disagreement.
+
+### Installing a figure set
+
+1. Commit the manuscript as it stands, then copy the current figures to `figures/prev_<date>_<name>/`.
+2. Copy the new figures in and check width, minimum font size and fonts against the journal rules.
+3. Rewrite every legend phrase that names a colour, a marker or a line style, in every copy of the manuscript (tex, markdown, Word). Replace exact strings and assert that each occurs once.
+4. Recompile and require zero errors and zero warnings. Rebuild the figures from a clean checkout to confirm the scripts and data in the repository reproduce them.
 
 ## Visual Identity (Unified Style)
 
@@ -2052,6 +2125,7 @@ Copy `nature_figure_utils.py` from this skill directory into your project. Pure 
 - `trim_axes(fig, exclude)` — trim spines to tick range, adding ticks at regular spacing to cover data (log-scale axes skip tick extension)
 - `figsize_nature(columns, aspect)` — Nature column width dimensions
 - `PALETTES` / `CMAPS` — curated color palettes and colormaps
+- `PASTEL` / `CMAP_PASTEL_DIVERGE` — Zixin's pastel palette by role and its gray-white-pink diverging map (see "Zixin's Rules: Colour by Meaning")
 - `BG_COLORS` — background colors for panel grouping (beige, blue_gray, green, pink, cream, light_gray)
 - `scatter_outlined(ax, x, y, s, c)` — 3-layer outlined dots for crowded scatter plots (black bg -> white ring -> color fill)
 - `find_best_legend_loc(ax, n_items)` — **scan data density + line crossings, return best legend location** (MANDATORY for all legends)

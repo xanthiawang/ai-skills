@@ -158,7 +158,7 @@ Risk / unsupported claims
 | [references/role-boundaries.md](references/role-boundaries.md) | You need constraints on reviewer differences and editor-versus-reviewer boundaries |
 | [references/qa-checklist.md](references/qa-checklist.md) | You are finalizing an output and need groundedness / non-invention checks |
 | [references/forensic-consistency-audit.md](references/forensic-consistency-audit.md) | You need the mandatory post-review audit of arithmetic, metric bounds, aggregation level, prose-table consistency, provenance, dispersion anomalies, or reproducibility gates |
-| [references/consistency-sweep.md](references/consistency-sweep.md) | You are checking the manuscript against itself: headline counts that do not reconcile with the Methods, one metric at two precisions, a superlative contradicted by the paper's own table, overlapping error bars presented as an advantage, or internal summaries that disagree |
+| [../nature-shared/core/consistency-sweep.md](../nature-shared/core/consistency-sweep.md) | You are checking the manuscript against itself: headline counts that do not reconcile with the Methods, one metric at two precisions, a superlative contradicted by the paper's own table, overlapping error bars presented as an advantage, or internal summaries that disagree |
 | [references/editorial criteria and processes.md](<references/editorial criteria and processes.md>) | You need the primary local Nature source text |
 
 ## Source hierarchy
@@ -172,8 +172,6 @@ Use sources in this order:
 
 If a user asks for policy-level certainty beyond this local source, state the limit instead of improvising broader journal policy.
 
-## Local notes (Zixin's install, 2026-11-28)
+## Local notes (Zixin's install)
 
-Modified locally; see `SOURCE.md`. `consistency-sweep.md` was copied from the upstream `nature-shared/core/` into `references/`, so this skill stands alone. `nature-response` is not installed here; use `manuscript-revision` for author replies.
-
-In Claude Code, run each of the three reviewers as a separate subagent, so that the reports are mutually blind. Use `paper-review` for a single read calibrated on Zixin's own decision letters, and this skill when three independent reports and a synthesis are wanted. For a venue other than Nature, take the journal criteria from `journal-submission-packs`.
+In Claude Code, run each of the three reviewers as a separate subagent, so that the reports are mutually blind. Use `paper-review` for a single read calibrated on Zixin's own decision letters, and this skill when three independent reports and a synthesis are wanted. For a venue other than Nature, take the journal criteria from `journal-submission-packs`. `nature-response` is not installed; use `manuscript-revision` for author replies.
