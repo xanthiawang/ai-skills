@@ -1,6 +1,6 @@
 ---
 name: nature-figure
-description: "Use when creating ANY scientific figure for publication, including assembling a vectorized composite/multi-panel PDF with a/b/c panel index labels. Covers single-panel and multi-panel layouts, subplot_mosaic compositing, raster image stitching and true-vector PDF compositing (PyMuPDF), and a mandatory AI visual review loop that checks for overlaps, ink-to-canvas ratio, text legibility, and layout tightness — auto-fixing issues up to 3 iterations. Also holds Zixin's colour-by-meaning rules (one colour per meaning across a paper, pastel palette, how to separate same-colour series, split-panel subtitles, figure install checklist)."
+description: "Use when creating ANY scientific figure for publication, including assembling a vectorized composite/multi-panel PDF with a/b/c panel index labels. Covers single-panel and multi-panel layouts, subplot_mosaic compositing, raster image stitching and true-vector PDF compositing (PyMuPDF), and a mandatory AI visual review loop that checks for overlaps, ink-to-canvas ratio, text legibility, and layout tightness — auto-fixing issues up to 3 iterations. Also holds Zixin's colour-by-meaning rules (one colour per meaning across a paper, pastel palette, how to separate same-colour series, split-panel subtitles, figure install checklist) and her rules for agreement between figure, legend, text and data (no sentences inside panels, what Fig. 1 must do, each figure shows its section's strongest result, one outcome definition per panel, legend and citation-order checks, journal size limits)."
 ---
 
 # Nature-Style Scientific Figures
@@ -151,6 +151,8 @@ fig, axd = plt.subplot_mosaic(..., figsize=figsize_nature("double", aspect=0.6),
 ```
 
 The `aspect` parameter controls height/width ratio (default 0.75). Maximum height is 9.72 in (247 mm).
+
+**Check the target journal before using these defaults.** The widths above are Nature's. The Nature research journals (Nature Machine Intelligence among them) use 88 mm or 180 mm, and at 180 mm the height limit depends on the legend: about 185 mm when the legend is under 300 words, 210 mm under 150 words, 225 mm under 50 words. Their other limits: RGB colour, line art as vector PDF, EPS or AI with editable text, bitmaps at 300 dpi or more, file under 50 MB. Set the width explicitly, for example `figsize=(180 / 25.4, 140 / 25.4)`, and check the saved PDF's page size.
 
 ## Color System — Ying Lab Signature Palette
 
@@ -314,6 +316,55 @@ ax.imshow(delta, cmap=CMAP_PASTEL_DIVERGE, vmin=-40, vmax=40)                   
 2. Copy the new figures in and check width, minimum font size and fonts against the journal rules.
 3. Rewrite every legend phrase that names a colour, a marker or a line style, in every copy of the manuscript (tex, markdown, Word). Replace exact strings and assert that each occurs once.
 4. Recompile and require zero errors and zero warnings. Rebuild the figures from a clean checkout to confirm the scripts and data in the repository reproduce them.
+5. Compare the new file with the installed one before replacing it: diff the text of the two PDFs and the rendered pixels, and confirm that only the intended panel changed.
+6. Check that the Word and markdown copies embed the same image files as the figures folder.
+7. When a figure or a number changes, rebuild any code-and-data release that reproduces the figures.
+
+### Changing figures in a shared manuscript
+
+1. **Preview before installing.** Draw the change under a new output name and show it, or build a before-and-after PDF with both versions at the same scale. Install only after she agrees.
+2. **Do not edit a figure script another session is using.** Write a small script that imports it, changes what is needed just before saving, and writes under a new name.
+3. **Figure changes touch the figure, its legend and the figure callouts only.** A body sentence changes only when she approves the old and new wording.
+4. **No placeholders.** Every icon, number and mini-plot in a schematic shows stored values.
+
+## Zixin's Rules: Figure, Text and Data Agree (2026-12-06)
+
+Settled on the same manuscript, after a full check of every figure against its legend, its callouts and the result files. The colour rules above decide how a panel looks; these decide what it is allowed to show.
+
+### Each figure and the text around it
+
+1. **A figure sits next to the paragraph that first cites it.**
+2. **Each figure shows the strongest result of its section.** Read the section's lead sentence, then find the panel that supports it. If no panel does, the figure shows the wrong thing.
+3. **Fig. 1 does three jobs.** It lets a reader see the logic of the whole paper at a glance, it shows the paper's best and most interesting results, and it catches the eye. It sits after the introduction, before the results.
+4. **Fig. 1 does not repeat a later figure.** If it needs the same teams or samples, it shows a different cut of them and its legend points to the later panel for detail.
+5. **Only robust results go in Fig. 1.** A result that disappears when one model, task or cell is left out stays in a later figure, with that sensitivity stated.
+6. **Panels and sentences match one to one.** Every panel has a sentence in the text, and every claim in the text that cites a figure has a panel. A panel with no sentence either gets one or leaves the figure.
+7. **A callout points to a panel that draws the result.** Check each "Fig. 3c" against what panel c shows.
+8. **A section's main result is not left to Extended Data alone.**
+9. **Figures, Extended Data figures and tables are numbered in order of first citation.** Check this with a script over the citations before each submission build; the same rule applies to reference numbers.
+
+### Titles and legends
+
+1. **Workflow figures get a descriptive title, result figures a title that states the finding.**
+2. **A title claims only what the panels show.** If one panel uses other data than the title names, say what that panel shows.
+3. **The legend explains every marker shape, line style and colour in the figure,** including those in small inset plots of a schematic.
+4. **Numbers printed on the figure are not repeated in the legend.** Keep what the figure does not print, such as sample sizes and counts behind a percentage.
+5. **Keep the legend within the journal's length** (300 words for Nature research journals; shorter legends allow taller figures).
+6. **State how each series counts a success, and which interval each error bar is** (Wilson, bootstrap, credible).
+7. **No notes to ourselves** ("drawn from the stored values"), and no wording the manuscript bans elsewhere.
+8. **Names agree everywhere.** A row label in a figure, its legend, the text and the configuration table use one name for one thing.
+
+### Data shown in a panel
+
+1. **One outcome definition per panel.** Series compared in one panel are scored the same way. If humans are scored on "at least half the group correct after discussion", agents are too; a different score, such as accuracy after later tool use, goes in the legend as a stated aside.
+2. **An axis label must be true for every series on it.** "Hops to the executor" is wrong for a network where every member is one hop away.
+3. **One word, one meaning across figures.** If "Step 1" means different things in three figures, use words in place of numbers in at least two of them.
+4. **Every number is read from a result file by the script.** Nothing is typed in, estimated or filled in.
+5. **Round from the stored value.** Do not divide two rounded numbers: 3.2735 / 0.6632 is 4.9, while 3.27 / 0.66 gives 5.0.
+6. **A range or a multiple covers every condition it is said to cover.** Check the smallest and largest value across all domains before writing "two to five times".
+7. **Marker size carries meaning only when the legend says so.** Otherwise use one size, and offset overlapping series sideways.
+8. **Vary the chart form across a paper.** Count the panels by form; if rows of dots with intervals and bars make up most of them, redraw some as connected lines, slopes, distributions or heat maps without changing the data.
+9. **One icon per population in a schematic,** the same icon for things of the same kind, and each icon matches the words beside it.
 
 ## Visual Identity (Unified Style)
 
@@ -338,11 +389,13 @@ All figures share a cohesive visual identity — instantly recognizable as "Ying
 | **Reference lines** | `color=INK, ls="--", lw=0.5, alpha=0.5` |
 | **Censoring marks** | Open circles with colored edge matching the group curve |
 | **Clinical thresholds** | Dashed lines with text labels at right edge |
-| **Font** | Arial. Base 7pt (tick labels), axis labels 7pt, panel labels 10pt bold. Sized for Nature print dimensions — text renders at 7pt when figure is placed at full column width. |
+| **Font** | Arial. Base 7pt (tick labels), axis labels 7pt, panel labels 10pt bold (8pt bold for Nature research journals). Sized for Nature print dimensions — text renders at 7pt when figure is placed at full column width. |
 
-### HARD RULE: 7pt minimum for ALL text at print size
+### HARD RULE: text size follows the target journal, 7pt by default
 
-Every text element — axis labels, tick labels, annotations, bar value labels, heatmap cell text, legend text, stat text — must be at least 7pt. This is the absolute floor for readability on an A4 page at Nature column widths.
+Read the target journal's artwork guide before sizing text, and record the limits in the figure script. Nature Machine Intelligence and the other Nature research journals ask for sans-serif text of 5 to 7 pt, Greek letters in Symbol font, and bold lowercase panel letters at 8 pt. Draw body text at 7 pt, and go below it only for dense value labels and subscripts, never under the journal's lower limit (5 pt there). No text is larger than the panel letters.
+
+With no journal named, every text element — axis labels, tick labels, annotations, bar value labels, heatmap cell text, legend text, stat text — must be at least 7pt. This is the absolute floor for readability on an A4 page at Nature column widths.
 
 Axis labels and titles must be AT LEAST as large as tick labels (both 7pt by default from `retro_style()`). Never reduce annotation text below tick label size — if annotations look too large, the panel is too small, not the text.
 
@@ -617,8 +670,9 @@ PDFs (different scripts / tools) that must be welded into one page.
 ### Panel-letter conventions (index labels done right)
 
 - **Bold, pure black, lowercase**, sitting at the **top-left just outside** each
-  panel's box (a hair left of `x0`, a hair above `y0`). 13pt for a typical
-  page-width composite, up to ~20pt for a very large canvas.
+  panel's box (a hair left of `x0`, a hair above `y0`). Use the size the target
+  journal prescribes (8 pt bold for Nature research journals). Without a journal
+  rule, 13pt for a typical page-width composite, up to ~20pt for a very large canvas.
 - **One global alphabet across sub-blocks.** If a workflow band carries `a–c`,
   the data grid below continues at `d`. In matplotlib-native grids, generate the
   letter per panel: `chr(ord("d") + i)`.
@@ -626,7 +680,7 @@ PDFs (different scripts / tools) that must be welded into one page.
   the axes so it never rides on the data:
   ```python
   ax.text(-0.045, 1.045, "d", transform=ax.transAxes, ha="left", va="top",
-          fontsize=12, fontweight="bold", color="black", clip_on=False, zorder=30)
+          fontsize=8, fontweight="bold", color="black", clip_on=False, zorder=30)  # 8 pt: Nature research journals
   ```
   For separate vector PDFs, place the letters in the composite step (above) so
   they live on the page, on top of every panel.
@@ -964,7 +1018,7 @@ Horizontal bar charts should be DENSE, not airy. Rules:
 - For grouped bars, use `height=0.2` per group with tight offsets
 - The gap between adjacent bars should be approximately equal to the bar height
 - If a bar chart has N items, the panel height should be proportional to N — a 4-item bar chart should not fill the same height as a 10-item bar chart
-- Never let bar annotations (value labels, stars) add excessive whitespace — keep fontsize at 4-5pt for annotations
+- Never let bar annotations (value labels, stars) add excessive whitespace — keep them at the journal's lower text limit or above (5 pt for Nature research journals), never 4 pt
 
 ### HARD RULE: axis limits must hug the data
 
@@ -1014,7 +1068,7 @@ For horizontal bar charts with value labels at bar tips, labels must ALWAYS be p
 ```python
 for bar, label in zip(bars, labels):
     ax.text(bar.get_width() + pad, bar.get_y() + bar.get_height()/2,
-            label, va="center", ha="left", fontsize=4.5, color=INK)
+            label, va="center", ha="left", fontsize=5.5, color=INK)
 ```
 
 Do NOT use `smart_bar_labels` for publication figures — its inside/outside logic creates visual inconsistency. Use direct placement for full control.
@@ -1056,20 +1110,28 @@ for row_keys in rows:
 Scientific names must be shown in full. If a name is too long for one line:
 1. **Wrap to 2 lines**: `"Urokinase-type\nplasminogen activator"` using `\n`
 2. **Use a standard abbreviation**: "uPA" instead of "Urokinase-type plasminogen activator"
-3. **Reduce fontsize** to 4-5pt if needed
+3. **Reduce fontsize** toward the journal's lower limit if needed (5 pt for Nature research journals), never below it
 
 NEVER truncate with "..." — readers cannot identify a gene from a partial name. This is especially important for forest plots and bar charts where the name IS the data.
 
-### HARD RULE: rich annotations
+### HARD RULE: panels carry values and short labels, never sentences
 
-Publication figures must carry annotation directly on the panels — readers should understand the key finding without reading the legend. For each panel:
-- **Effect sizes**: annotate bars/points with Cohen's d, OR, beta values where appropriate
-- **P-values**: add significance stars or exact p-values near significant results
-- **Sample sizes**: show n= in panel title or as subtitle text
-- **Key findings**: use colored text, arrows, or highlighted regions to draw attention to the main result
-- **Reference lines**: dashed lines at meaningful thresholds (e.g., OR=1, p=0.05, d=0.5)
+Published Nature-family figures put numbers, significance marks, short labels and keys inside panels. The explanation goes in the legend. A sentence or a commentary arrow drawn on a panel is the first thing Zixin rejects ("does anyone really write this inside a figure?").
 
-A figure that looks "simple" or "empty" is under-annotated. Every panel should be information-dense.
+Allowed inside a panel:
+- **Values at the marks**: the number beside a point or above a bar, an effect size, a count such as `18/65`.
+- **Significance marks**: stars, or an exact P value next to the comparison.
+- **Short labels**: a line named in its own colour, a group heading, a one-line subtitle above each half of a split panel.
+- **Reference lines**: a dashed line at a meaningful threshold, with a short label such as `70%`.
+- **Labels on a schematic**: the names of its stages and boxes.
+
+Not allowed inside a panel:
+- A full sentence, or a clause that states a finding ("most teams that named the answer never vote for it").
+- An arrow whose only job is to carry such a sentence.
+- Notes in an axis label or a key, such as "(bar: mean; one dot per cell)", "(70 cells; negative = closer)" or "naming not measured". Put them in the legend.
+- A key entry that explains the method. "open: 95% CI includes 0" belongs in the legend.
+
+Before removing a note from a panel, check that the legend states it. A panel that looks empty after this is sized too large; shrink it instead of adding text.
 
 ### HARD RULE: plots with confidence bands → legend OUTSIDE the axes
 
