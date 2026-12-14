@@ -1116,18 +1116,33 @@ NEVER truncate with "..." — readers cannot identify a gene from a partial name
 
 ### HARD RULE: panels carry values and short labels, never sentences
 
-Published Nature-family figures put numbers, significance marks, short labels and keys inside panels. The explanation goes in the legend. A sentence or a commentary arrow drawn on a panel is the first thing Zixin rejects ("does anyone really write this inside a figure?").
+Published Nature-family figures put numbers, significance marks, short labels and keys inside panels. The explanation goes in the legend. A sentence or a commentary arrow drawn on a data panel is the first thing Zixin rejects ("does anyone really write this inside a figure?").
 
-Allowed inside a panel:
-- **Values at the marks**: the number beside a point or above a bar, an effect size, a count such as `18/65`.
-- **Significance marks**: stars, or an exact P value next to the comparison.
-- **Short labels**: a line named in its own colour, a group heading, a one-line subtitle above each half of a split panel.
+Basis (checked 2026-12-14): the figure text of 16 published papers, 9 with every text item extracted and counted (Nature Machine Intelligence, Nature, Nature Computational Science, Science) and 7 read by eye (Nature Communications, Nature, Nature Human Behaviour). The median text item inside a figure has 1 to 2 words, 73% to 93% of items have 3 words or fewer, and 0% to 4% have 15 words or more. Every long item was example text, a formula, or a key. None explained a result.
+
+The limit depends on where the text sits.
+
+**Inside a data panel** (anything with axes). At most about 5 words per item:
+- **Axis names, ticks, keys.**
+- **A panel subtitle that names what is shown**: the benchmark, the condition, the group ("Finance Agent", "No selective exposure"). One line above the axes.
+- **Values at the marks**: the number beside a point or above a bar, a change such as `+57%`, a count such as `18/65`.
+- **Statistics**: stars, or `R = 0.93, P = 3.5 × 10⁻⁷` in a corner of the axes.
+- **Names of individual points**: a 1 to 3 word label on a few points.
 - **Reference lines**: a dashed line at a meaningful threshold, with a short label such as `70%`.
-- **Labels on a schematic**: the names of its stages and boxes.
 
-Not allowed inside a panel:
-- A full sentence, or a clause that states a finding ("most teams that named the answer never vote for it").
+**Above a group of panels**, outside every axes. One line, at most 8 words, and it may state the finding the group shows ("Role asymmetry correlates with performance"). Use it when a figure has many panels that fall into two or more arguments. One heading per group, never one per panel.
+
+**Inside a schematic panel** (no data axes):
+- Names of stages and boxes.
+- Example text quoted as material: a prompt, a message between agents, a task statement. It can be long and small (5 pt at the journal's lower limit).
+- A formula that defines the measure.
+- A conclusion phrase of 3 to 5 words under a sketch ("Improved trajectory fit"). Say in the legend that the sketch is schematic and shows no data.
+
+Not allowed anywhere:
+- A full sentence, or a clause that explains a result, inside the axes of a data panel ("most teams that named the answer never vote for it").
 - An arrow whose only job is to carry such a sentence.
+- A note box of two or more lines.
+- Legend or main-text wording copied into a panel.
 - Notes in an axis label or a key, such as "(bar: mean; one dot per cell)", "(70 cells; negative = closer)" or "naming not measured". Put them in the legend.
 - A key entry that explains the method. "open: 95% CI includes 0" belongs in the legend.
 
