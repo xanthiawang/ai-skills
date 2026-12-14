@@ -94,6 +94,46 @@ Applies to any document handed to someone else: replies, reports, proposals, bri
 - Exceptions: citations and reference callouts in papers, math, code, units that a style guide requires in parentheses, and parentheses already in a draft that Zixin did not ask to change.
 - In a deliverable document this rule overrides the option to use parentheses in place of em dashes.
 
+### Standard vocabulary, one term per concept, and a readable argument (Zixin, 2026-12-14)
+
+Zixin's instruction, verbatim: 「写进全局规则 保持文章的可读性和你确定用的都是学术标准词汇和常用词汇吗 不要胡编乱造的词汇吗。保证可读性 严谨的推进逻辑和段落承接逻辑全文的清晰易读，然后核心属于要统一 表达 不要乱七八糟多个表达」
+
+Applies to every manuscript, report and plan, in Chinese or English, and to the chat replies that discuss them. The failure this prevents: on 2026-12-14 a writing plan for an NMI paper used the phrase "预算不分摊", which no paper uses and Zixin could not read, and the draft named one quantity in several ways.
+
+**Vocabulary.** Every word is either a standard term of the field or a common word.
+
+- Do not coin words, compounds, abbreviations or labels. Do not carry shorthand from our own notes, code or file names into the text.
+- For every noun phrase that carries the argument, be able to name a source that uses it: a cited paper, the exemplar, a textbook or the venue's own papers. A phrase with no source is replaced by a plain description in common words.
+- When the work needs a name for a new quantity, define it once at first use in plain words, say that the name is ours, and keep the name fixed afterwards. One new name per paper is a lot; two needs a reason.
+- This holds for chat replies and plans too. Explain an idea in the words a reader outside the project would use, before using any short label for it.
+
+**One term per concept.** A core concept has exactly one expression in the whole document.
+
+- Before drafting, write a term table: each core concept, its one English term and its one Chinese term. Draft from the table.
+- The same term is used in the title, abstract, body, figure labels, legends, tables, Methods and supplementary material, and in the bilingual twin.
+- Do not vary a term for style. Two different words mean two different things to a reader.
+- Before delivering, search the document for the known variants of each core term and replace them. Report the term table with the draft.
+
+**A rigorous line of argument.** The text advances one step at a time, and each step rests on what came before.
+
+- The question stated in the abstract and introduction is the question the results answer and the discussion closes. If the results answer another question, change the framing, not the results.
+- Each section answers a question that the previous section raised. Each paragraph makes one point, stated in its first sentence.
+- Nothing is used before it is defined. No result appears before the quantity, comparison or condition it depends on has been introduced.
+- Every claim follows from something already stated or shown. A claim about prior work states what that work found before it states what remains open, and it is checked against the source, not against memory.
+
+**Paragraph links.** The reader is never left to infer how one paragraph leads to the next.
+
+- The first sentence of a paragraph takes up a noun, a result or a question from the end of the paragraph before it.
+- Write the link out with a plain connective or a repeated key term. Do not rely on a heading to do the linking.
+- Check by reverse outline: read only the first sentence of every paragraph in order. The sentences must read as the argument of the paper. Where they do not, reorder or rewrite before polishing sentences.
+
+**Readability.** A first-time reader outside the project follows the text without our notes.
+
+- Short declarative sentences, one point each. Subject and verb stay close together.
+- No stacked noun strings. Write "the token limit of each task", not "per-task token limit setting".
+- A number comes with its unit, its denominator and what it is compared with.
+- When a sentence can be read two ways, rewrite it. When a term might be unfamiliar, define it where it first appears.
+
 ### The cardinal rule
 
 **Every sentence must carry information.** If a sentence can be removed without changing the reader's understanding, remove it.
@@ -324,6 +364,10 @@ After writing, scan for:
 16. Did I make a universal claim ("always," "necessarily," "proves," "this shows that") about something empirical? Give it one moderator. Definitions stay crisp.
 17. Did a stock phrase ("This study," "In this sense," "Taken together," "In other words," "The key point is") appear more than once in a few paragraphs? Change the frame, keep the key term.
 18. In a revision, did every citation survive, with uncited bibliography entries marked `[CHECK: cited?]` and unsupported claims marked `[CITATION NEEDED]`?
+19. Is every argument-carrying noun phrase a standard term with a source, or a plain description in common words? Replace anything coined, including in the chat reply.
+20. Does each core concept have exactly one expression everywhere, matching the term table, in both languages? Search for the variants and remove them.
+21. Read only the first sentence of every paragraph in order. Do they form the argument, with each one linked to the paragraph before it?
+22. Is the question in the abstract and introduction the one the results answer, and is every statement about prior work checked against the source?
 
 ---
 
