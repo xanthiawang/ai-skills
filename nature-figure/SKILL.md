@@ -260,10 +260,15 @@ A colour stands for one thing in every figure of the paper. "Bars are lavender, 
 
 1. **Find the paper's central contrast and give it the two main hues.** In a paper that compares two kinds of subject, one hue is the first kind and the other hue is the second kind, in every panel. Nothing else takes either hue.
    When the paper has only one kind of subject, for example language-model agents and no human data, the subject carries no colour: giving every agent result the agent hue tells the reader nothing (Zixin, 2026-12-15). Take the central contrast from the outcome the title names instead, for example an answer kept against an answer lost, and give the configurations a hue only when the text names them as instances of one side.
+   Keep it to the two main hues. A third hue for a third outcome made the set read as unclear, and pale tints of lavender and tan look gray and brown at figure size; use the stronger tints for cell or bar fills.
 2. **Everything else is neutral gray.** Fit lines, connecting stems, error bars, marker edges, and the reference condition when two conditions of the same role are compared.
 3. **A third hue is allowed only with one meaning for the whole paper.** For example a second vendor family where individual models must be told apart.
 4. **Near hues never appear together.** Pink and coral in one figure set read as one colour.
 5. **A diverging colour scale runs from gray through white to the role's hue.** It must not end in the other role's hue, or a decrease reads as the other population.
+
+### Scatter plots
+
+Draw every point cloud with a black outline layer at 1.5 times the marker area underneath and the coloured points on top without an edge, and give point labels a thin white halo (path effect stroke). White points for configurations with no colour role then still read as points. Legend handles carry the same black rim.
 
 ### When two series of one role collide
 
