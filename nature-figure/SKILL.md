@@ -259,6 +259,7 @@ Zixin settled these rules on a six-figure journal manuscript after several rejec
 A colour stands for one thing in every figure of the paper. "Bars are lavender, forest plots are pink" is assignment by chart type and breaks this: the same population then changes colour from panel to panel, and one colour ends up with ten meanings.
 
 1. **Find the paper's central contrast and give it the two main hues.** In a paper that compares two kinds of subject, one hue is the first kind and the other hue is the second kind, in every panel. Nothing else takes either hue.
+   When the paper has only one kind of subject, for example language-model agents and no human data, the subject carries no colour: giving every agent result the agent hue tells the reader nothing (Zixin, 2026-12-15). Take the central contrast from the outcome the title names instead, for example an answer kept against an answer lost, and give the configurations a hue only when the text names them as instances of one side.
 2. **Everything else is neutral gray.** Fit lines, connecting stems, error bars, marker edges, and the reference condition when two conditions of the same role are compared.
 3. **A third hue is allowed only with one meaning for the whole paper.** For example a second vendor family where individual models must be told apart.
 4. **Near hues never appear together.** Pink and coral in one figure set read as one colour.
