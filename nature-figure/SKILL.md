@@ -268,7 +268,7 @@ A colour stands for one thing in every figure of the paper. "Bars are lavender, 
 
 ### Scatter plots
 
-Draw every point cloud with a black outline layer at 1.5 times the marker area underneath and the coloured points on top without an edge, and give point labels a thin white halo (path effect stroke). White points for configurations with no colour role then still read as points. Legend handles carry the same black rim.
+Draw every point cloud with a black outline layer at 1.5 times the marker area underneath and the coloured points on top without an edge, and give point labels a thin white halo (path effect stroke). Set each label directly beside its point, on a side chosen so it clears the other points, with a gap measured in points from the marker; do not draw leader lines or arrows unless a label truly cannot sit next to its point (Zixin, 2026-12-17). Where two labelled points overlap, stack their labels in the same order as the points and add axis room if needed. White points for configurations with no colour role then still read as points. Legend handles carry the same black rim.
 
 ### When two series of one role collide
 
